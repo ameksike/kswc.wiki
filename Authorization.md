@@ -15,7 +15,22 @@ data = await srv.list();
 ```
 In the previous case, it is assumed by default that the prefix of the token will be of the **Bearer** type, which is one of the most used and can be redefined in the **token** property .
 
+```js
+const srv = require('ks-rest-client');
 
+srv.set({
+	url: 'http://localhost:3001',
+	end: '/api/v2/credential/grant/list', 
+	basic: {
+		client_id: 'myemail@domain.com',
+		client_secret: 'my.password.plain',
+		url_access: 'http://localhost:3001/api/access/login'
+	}
+});
+
+const token = await srv.connect();
+data = await srv.get();
+```
 ## OAuth
 [OAuth ](https://datatracker.ietf.org/doc/rfc6749/)([Open Authorization](https://en.wikipedia.org/wiki/OAuth)) is an open standard for access delegation, commonly used as a way for Internet users to grant websites or applications access to their information on other websites but without giving them the passwords. This mechanism is used by companies such as Amazon, Google, Facebook, Microsoft and Twitter to permit the users to share information about their accounts with third party applications or websites. OAuth is a service that is complementary to and distinct from [OpenID](https://openid.net/).
 
