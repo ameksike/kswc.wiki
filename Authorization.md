@@ -32,7 +32,7 @@ const token = await srv.connect({ oauth: {
 	scope: 'read write',
 }});
 
-data = await srv.list();
+const data = await srv.list();
 ```
 
 ```js
@@ -52,5 +52,5 @@ srv.set({
 });
 
 const token = await srv.connect();
-data = await srv.get();
+const data = await srv.get();
 ```
