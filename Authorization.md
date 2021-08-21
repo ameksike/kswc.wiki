@@ -13,7 +13,7 @@ srv.set({
  
 data = await srv.list();
 ```
-In the previous case, it is assumed by default that the prefix of the token will be of the **Bearer** type, which is one of the most used and can be redefined in the **token** property .
+In the previous case, it is assumed by default that the prefix of the token will be of the **Bearer** type, which is one of the most used and can be redefined in the **token** property. In this case, a previous connection is not required to request the access token from the server, so the access token is previously available, however in many cases it is required to request the access token, as shown in the example below: 
 
 ```js
 const srv = require('ks-rest-client');
