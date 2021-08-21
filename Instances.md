@@ -16,7 +16,7 @@ const persons = await srvPerson.list();
 const srvPets = new srvAPI.API({
     url: 'https://pets.api.com',
     end: '/api/pets',
-    key: 'TWERTW434344442534DFZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==',
+    key: 'TWERTW434344442534DFZGE5NjHDFH6566GHFSD5jc2YzU4MDAwNjkzMjQ2NQ==',
     log: (inf) => console.log(inf)
 });
 
