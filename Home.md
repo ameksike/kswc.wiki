@@ -8,7 +8,7 @@ The goal of REST is to increase performance, scalability, simplicity, modifiabil
 ```
 const srvAPI = require('ks-rest-client');
 ```
-2. [Simple example](#)
+2. [Simple example](https://github.com/ameksike/ks-rest-client/wiki/Simple-example)
 
 ### Common topics
 1. [Configure](#)
