@@ -1,7 +1,4 @@
-## Introduction
 A Web API is an application programming interface for either a web server or a web browser. It is a web development concept, usually limited to a web application's client-side (including any web frameworks being used), and thus usually does not include web server or browser implementation details such as SAPIs or APIs unless publicly accessible by a remote web application.  
-
-***
 
 ### REST
 Representational state transfer ([REST](https://en.wikipedia.org/wiki/Representational_state_transfer)) is a software architectural style that was created to guide the design and development of the architecture for the World Wide Web. REST defines a set of constraints for how the architecture of an Internet-scale distributed hypermedia system, such as the Web, should behave. The REST architectural style emphasises the scalability of interactions between components, uniform interfaces, independent deployment of components, and the creation of a layered architecture to facilitate caching components to reduce user-perceived latency, enforce security, and encapsulate legacy systems.
@@ -13,10 +10,15 @@ REST has been employed throughout the software industry and is a widely accepted
 The goal of REST is to increase performance, scalability, simplicity, modifiability, visibility, portability, and reliability. This is achieved through following REST principles such as a client–server architecture, statelessness, cacheability, use of a layered system, support for code on demand, and using a uniform interface. These principles must be followed for the system to be classified as REST. 
 
 ### Classification models
-Several models have been developed to help classify REST APIs according to their adherence to various principles of REST design, such as the [Richardson Maturity Model](https://en.wikipedia.org/wiki/Richardson_Maturity_Model). It divides the principle parts of RESTful design into three steps: resource identification (URI), HTTP verbs, and hypermedia controls (e.g. hyperlinks).
+Several models have been developed to help classify REST APIs according to their adherence to various principles of REST design, such as the [Richardson Maturity Model](https://en.wikipedia.org/wiki/Richardson_Maturity_Model). It divides the principle parts of RESTful design into three steps: resource identification ([URI](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier)), HTTP verbs, and hypermedia controls (e.g. hyperlinks).
 
 ### Applied to web services
 Web service APIs that adhere to the REST architectural constraints are called RESTful APIs.[12] HTTP-based RESTful APIs are defined with the following aspects:
 - a base URI, such as http://api.example.com/;
 - standard HTTP methods (e.g., GET, POST, PUT, and DELETE);
 - a media type that defines state transition data elements (e.g., Atom, microformats, application/vnd.collection+json,[13]:91–99 etc.). The current representation tells the client how to compose requests for transitions to all the next available application states. This could be as simple as a URI or as complex as a Java applet.
+
+### Endpoints
+Endpoints are important aspects of interacting with server-side web APIs, as they specify where resources lie that can be accessed by third party software. Usually the access is via a URI to which HTTP requests are posted, and from which the response is thus expected. Web APIs may be public or private, the latter of which requires an access token.
+
+Endpoints need to be static, otherwise the correct functioning of software that interacts with it cannot be guaranteed. If the location of a resource changes (and with it the endpoint) then previously written software will break, as the required resource can no longer be found at the same place. As API providers still want to update their web APIs, many have introduced a versioning system in the URI that points to an endpoint, for example the Clarifai API: The endpoint for the tagging functionality within the web API has the following URI: "https://api.google.com/v1/tag/". The "/v1/" part of the URI specifies access to the first version of the web API. If Clarifai decides to update to version two, they can do this while still maintaining support for third party software that uses the first version.
