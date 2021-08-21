@@ -5,11 +5,11 @@ The goal of REST is to increase performance, scalability, simplicity, modifiabil
 
 ### Get started
 1. Install
-```
+```npm
 npm install ks-rest-client
-```js
-2. Load
 ```
+2. Load
+```js
 const srvAPI = require('ks-rest-client');
 ```
 3. [Simple example](https://github.com/ameksike/ks-rest-client/wiki/Simple-example)
