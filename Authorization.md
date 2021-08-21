@@ -1,6 +1,7 @@
 ## Basic
 In the context of an HTTP transaction, [basic access authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) is a method for an HTTP user agent (e.g. a web browser) to provide a user name and password when making a request. In basic HTTP authentication, a request contains a header field in the form of Authorization: Basic <credentials>, where credentials is the Base64 encoding of ID and password joined by a single colon : It is specified in RFC [7617](https://datatracker.ietf.org/doc/html/rfc7617) from 2015, which obsoletes RFC [2617](https://datatracker.ietf.org/doc/html/rfc2617) from 1999.  
 
+When you have the access token, you can specify it explicitly in the **key** property, as shown below: 
 ```js
 const srv = require('ks-rest-client');
 
@@ -9,9 +10,11 @@ srv.set({
     end: '/api/person',
     key: 'MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==',
 });
-
+ 
 data = await srv.list();
 ```
+In the previous case, it is assumed by default that the prefix of the token will be of the **Bearer** type, which is one of the most used and can be redefined in the **token** property .
+
 
 ## OAuth
 [OAuth ](https://datatracker.ietf.org/doc/rfc6749/)([Open Authorization](https://en.wikipedia.org/wiki/OAuth)) is an open standard for access delegation, commonly used as a way for Internet users to grant websites or applications access to their information on other websites but without giving them the passwords. This mechanism is used by companies such as Amazon, Google, Facebook, Microsoft and Twitter to permit the users to share information about their accounts with third party applications or websites. OAuth is a service that is complementary to and distinct from [OpenID](https://openid.net/).
