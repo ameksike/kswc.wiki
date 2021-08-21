@@ -27,7 +27,7 @@ data = await srv.list();
         client_id: '5d6fd52d1796bd41632099cb5444b7f6',
         client_secret: 'b4ffbdb0e2c9efb45d5963370c2381a5',
         url_access: 'http://localhost:3001/api/v2/access/token',
-        scope: '',
+        scope: 'read write',
     }});
 
     data = await srv.list();
@@ -44,7 +44,7 @@ data = await srv.list();
             client_id: '5d6fd52d1796bd41632099cb5444b7f6',
             client_secret: 'b4ffbdb0e2c9efb45d5963370c2381a5',
             url_access: 'http://localhost:3001/api/v2/access/token',
-            scope: '',
+            scope: 'read write',
         }
     });
     
