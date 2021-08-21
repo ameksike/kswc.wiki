@@ -63,7 +63,7 @@ Note how in the previous example the following line is used:
 ```js
 const token = await srv.connect(); 
 ```
-In this case connect is an asynchronous function that allows obtaining a token from an authentication server. Also automatically stores the generated token in the **key** property, taking the path defined in the **token_path property** from the response in JSON format. For this type of authentication model, a request would be formed as follows:
+In this case **connect** is an asynchronous function that allows obtaining a token from an authentication server. Also automatically stores the generated token in the **key** property, taking the path defined in the **token_path property** from the response in JSON format. For this type of authentication model, a request would be formed as follows:
 
 **REQUEST:**
 ```
@@ -106,7 +106,7 @@ srv.set({
 const token = await srv.connect();
 data = await srv.get();
 ```
-For the previous example, at the call to the connect function would be generated a flow as described below:
+For the previous example, at the call to the **connect** function would be generated a flow as described below:
 
 **REQUEST:**
 ```
