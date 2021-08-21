@@ -105,6 +105,7 @@ srv.set({
 const token = await srv.connect();
 data = await srv.get();
 ```
+For the previous example, at the call to the connect function would be generated a flow as described below:
 
 **REQUEST:**
 ```
