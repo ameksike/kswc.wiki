@@ -11,6 +11,6 @@ const srvAPI = require('ks-rest-client');
 2. [Simple example](https://github.com/ameksike/ks-rest-client/wiki/Simple-example)
 
 ### Common topics
-1. [Configure](#)
+1. [Configure](https://github.com/ameksike/ks-rest-client/wiki/Configure)
 2. [Asynchronous](#)
 3. [Instances](#)
