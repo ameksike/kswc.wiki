@@ -64,17 +64,65 @@ const token = await srv.connect();
 ```
 In this case connect is an asynchronous function that allows obtaining a token from an authentication server. Also automatically stores the generated token in the **key** property, taking the path defined in the **token_path property** from the response in JSON format. For this type of authentication model, a request would be formed as follows:
 
+**REQUEST: **
 ```
 POST https://localhost:3001/api/access/login
 header Authorization Basic MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==
 ``` 
-being equivalent to: 
+Being equivalent to:
 ```
 POST https://localhost:3001/api/access/login
 header Authorization Basic Base64Encode(my.username.plain:my.password.plain)
 ``` 
+
+**RESPONSE:**
+```json
+{
+    "token": "MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==" 
+}
+```
 ### Dynamic but Non-standard Basic Authentication 
 In many cases a non-standard form of the basic model is also used. where the ones given in the header of the request are not sent but in the body. In this way, the username and password credentials must be explicitly specified. 
+
+```js
+const srv = require('ks-rest-client');
+
+srv.set({
+	url: 'http://localhost:3001',
+	end: '/api/v2/credential/grant/list', 
+	basic: {
+		client_id: 'my.username.plain@domain.com',
+		client_secret: 'my.password.plain',
+		url_access: 'http://localhost:3001/api/access/login',
+
+		client_authentication: 'body',
+		client_id_field: 'email',
+		client_secret_field: 'password',
+		token_path: 'access.token'
+	}
+});
+
+const token = await srv.connect();
+data = await srv.get();
+```
+
+**REQUEST:**
+```
+POST http://localhost:3001/api/access/login
+BODY {
+    "email": "my.username.plain@domain.com",
+    "password": "my.password.plain",
+}
+```
+
+**RESPONSE:**
+```json
+{
+    "access":{
+        "token": "MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==" 
+    }
+}
+```
 
 
 ## OAuth
