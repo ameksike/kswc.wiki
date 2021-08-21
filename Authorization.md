@@ -41,7 +41,7 @@ In this case, a previous connection is not required to request the access token 
      |        |<-(D)--- Protected Resource ---|               |
      +--------+                               +---------------+
 ```
-Example of implementation of this flow could be: 
+Example of implementation of this flow as client could be: 
 
 ```js
 const srv = require('ks-rest-client');
@@ -130,6 +130,46 @@ BODY {
 ## OAuth
 [OAuth ](https://datatracker.ietf.org/doc/rfc6749/)([Open Authorization](https://en.wikipedia.org/wiki/OAuth)) is an open standard for access delegation, commonly used as a way for Internet users to grant websites or applications access to their information on other websites but without giving them the passwords. This mechanism is used by companies such as Amazon, Google, Facebook, Microsoft and Twitter to permit the users to share information about their accounts with third party applications or websites. OAuth is a service that is complementary to and distinct from [OpenID](https://openid.net/).
 
+```
+     +--------+                               +---------------+
+     |        |--(A)- Authorization Request ->|   Resource    |
+     |        |                               |     Owner     |
+     |        |<-(B)-- Authorization Grant ---|               |
+     |        |                               +---------------+
+     |        |
+     |        |                               +---------------+
+     |        |--(C)-- Authorization Grant -->| Authorization |
+     | Client |                               |     Server    |
+     |        |<-(D)----- Access Token -------|               |
+     |        |                               +---------------+
+     |        |
+     |        |                               +---------------+
+     |        |--(E)----- Access Token ------>|    Resource   |
+     |        |                               |     Server    |
+     |        |<-(F)--- Protected Resource ---|               |
+     +--------+                               +---------------+
+```
+Figure 1: Abstract Protocol Flow
+
+An OAuth 2.0 flow has the following roles:
+
+-   **Resource Owner:** Entity that can grant access to a protected resource. Typically, this is the end-user.
+-   **Resource Server:** Server hosting the protected resources. This is the API you want to access.
+-   **Client:** Application requesting access to a protected resource on behalf of the Resource Owner.
+-   **Authorization Server:** Server that authenticates the Resource Owner and issues access tokens after getting proper authorization. In this case, Auth0.
+
+### OAuth Grant Types
+
+The OAuth framework specifies several grant types for different use cases, as well as a framework for creating new grant types. The most common OAuth grant types used in TropiPay are listed below:
+
+-   **1. Client Credentials:** for External App to TropiPay integration. 
+-   **2. Authorization Code with PKCE:** for External App to TropiPay User integration.
+
+### Client Credentials
+
+Client Credentials is the appropriate flow when you need to integrate an external application with an authorization server, it is what is known in other contexts as _backend-to-backend_ or _machine-to-machine (M2M)_ integration. The Client Credentials grant type is used by clients to obtain an access token outside of the context of a user. This is typically used by clients to access resources about themselves rather than to access a user's resources.
+
+Example of implementation of this flow as client could be: 
 ```js
 const srv = require('ks-rest-client');
 
@@ -148,7 +188,7 @@ const token = await srv.connect({ oauth: {
 
 const data = await srv.list();
 ```
-
+Another way to do it could be similar to the cases described above where the authentication data is specified in the library configuration. 
 ```js
 const srv = require('ks-rest-client');
 
@@ -168,3 +208,5 @@ srv.set({
 const token = await srv.connect();
 const data = await srv.get();
 ```
+
+Note that the connect method must be invoked before executing any action that requires this authorization model, in this way the access token is automatically managed. 
