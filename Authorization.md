@@ -41,6 +41,7 @@ In this case, a previous connection is not required to request the access token 
      |        |<-(D)--- Protected Resource ---|               |
      +--------+                               +---------------+
 ```
+Example of implementation of this flow could be: 
 
 ```js
 const srv = require('ks-rest-client');
