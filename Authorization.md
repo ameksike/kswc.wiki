@@ -1,5 +1,5 @@
 ## Basic
-In the context of an HTTP transaction, basic access authentication is a method for an HTTP user agent (e.g. a web browser) to provide a user name and password when making a request. In basic HTTP authentication, a request contains a header field in the form of Authorization: Basic <credentials>, where credentials is the Base64 encoding of ID and password joined by a single colon : It is specified in RFC [7617](https://datatracker.ietf.org/doc/html/rfc7617) from 2015, which obsoletes RFC [2617](https://datatracker.ietf.org/doc/html/rfc2617) from 1999.  
+In the context of an HTTP transaction, [basic access authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) is a method for an HTTP user agent (e.g. a web browser) to provide a user name and password when making a request. In basic HTTP authentication, a request contains a header field in the form of Authorization: Basic <credentials>, where credentials is the Base64 encoding of ID and password joined by a single colon : It is specified in RFC [7617](https://datatracker.ietf.org/doc/html/rfc7617) from 2015, which obsoletes RFC [2617](https://datatracker.ietf.org/doc/html/rfc2617) from 1999.  
 
 ```js
 const srv = require('ks-rest-client');
