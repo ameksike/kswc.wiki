@@ -46,9 +46,9 @@ srv.set({
 	url: 'http://localhost:3001',
 	end: '/api/v2/credential/grant/list', 
 	basic: {
-		client_id: 'myemail@domain.com',
+		client_id: 'my.username.plain',
 		client_secret: 'my.password.plain',
-		url_access: 'http://localhost:3001/api/access/login'
+		url_access: 'https://localhost:3001/api/access/login'
 	}
 });
 
@@ -59,7 +59,17 @@ Note how in the previous example the following line is used:
 ```js
 const token = await srv.connect(); 
 ```
-In this case connect is an asynchronous function that allows obtaining a token from an authentication server. Also automatically stores the generated token in the **key** property, taking the path defined in the **token_path property** from the response in JSON format. 
+In this case connect is an asynchronous function that allows obtaining a token from an authentication server. Also automatically stores the generated token in the **key** property, taking the path defined in the **token_path property** from the response in JSON format. For this type of authentication model, a request would be formed as follows:
+
+```
+POST https://localhost:3001/api/access/login
+header Authorization Basic MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==
+``` 
+being equivalent to: 
+```
+POST https://localhost:3001/api/access/login
+header Authorization Basic Base64Encode(my.username.plain:my.password.plain)
+``` 
 
 
 ## OAuth
