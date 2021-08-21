@@ -11,7 +11,9 @@ const srvAPI = require('ks-rest-client');
 2. [Simple example](https://github.com/ameksike/ks-rest-client/wiki/Simple-example)
 
 ### Common topics
-1. [Configure](https://github.com/ameksike/ks-rest-client/wiki/Configure)
-2. [Asynchronous](https://github.com/ameksike/ks-rest-client/wiki/Asynchronous)
-3. [Instances](https://github.com/ameksike/ks-rest-client/wiki/Instances)
-4. [Authorization](https://github.com/ameksike/ks-rest-client/wiki/Authorization)
+1. [Configuration](https://github.com/ameksike/ks-rest-client/wiki/Configure)
+2. [Asynchronous and Synchronous](https://github.com/ameksike/ks-rest-client/wiki/Asynchronous)
+
+### Advanced topics
+1. [Different Service Instances](https://github.com/ameksike/ks-rest-client/wiki/Instances)
+2. [Authorization](https://github.com/ameksike/ks-rest-client/wiki/Authorization)
