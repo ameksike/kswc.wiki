@@ -64,7 +64,7 @@ const token = await srv.connect();
 ```
 In this case connect is an asynchronous function that allows obtaining a token from an authentication server. Also automatically stores the generated token in the **key** property, taking the path defined in the **token_path property** from the response in JSON format. For this type of authentication model, a request would be formed as follows:
 
-**REQUEST: **
+**REQUEST:**
 ```
 POST https://localhost:3001/api/access/login
 header Authorization Basic MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==
