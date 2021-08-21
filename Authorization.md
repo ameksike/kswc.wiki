@@ -25,6 +25,20 @@ In the previous case, it is assumed by default that the prefix of the token will
 
 In this case, a previous connection is not required to request the access token from the server, so the access token is previously available, however in many cases it is required to request the access token, as shown in the example below: 
 
+```
+     +--------+                               +---------------+
+     |        |--(A)-- Authorization Grant -->| Authorization |
+     |        |                               |     Server    |
+     |        |<-(B)----- Access Token -------|               |
+     |        |                               +---------------+
+     | Client |
+     |        |                               +---------------+
+     |        |--(C)----- Access Token ------>|    Resource   |
+     |        |                               |     Server    |
+     |        |<-(D)--- Protected Resource ---|               |
+     +--------+                               +---------------+
+```
+
 ```js
 const srv = require('ks-rest-client');
 
@@ -47,20 +61,6 @@ const token = await srv.connect();
 ```
 In this case connect is an asynchronous function that allows obtaining a token from an authentication server. Also automatically stores the generated token in the **key** property, taking the path defined in the **token_path property** from the response in JSON format. 
 
-
-```
-     +--------+                               +---------------+
-     |        |--(A)-- Authorization Grant -->| Authorization |
-     |        |                               |     Server    |
-     |        |<-(B)----- Access Token -------|               |
-     |        |                               +---------------+
-     | Client |
-     |        |                               +---------------+
-     |        |--(C)----- Access Token ------>|    Resource   |
-     |        |                               |     Server    |
-     |        |<-(D)--- Protected Resource ---|               |
-     +--------+                               +---------------+
-```
 
 ## OAuth
 [OAuth ](https://datatracker.ietf.org/doc/rfc6749/)([Open Authorization](https://en.wikipedia.org/wiki/OAuth)) is an open standard for access delegation, commonly used as a way for Internet users to grant websites or applications access to their information on other websites but without giving them the passwords. This mechanism is used by companies such as Amazon, Google, Facebook, Microsoft and Twitter to permit the users to share information about their accounts with third party applications or websites. OAuth is a service that is complementary to and distinct from [OpenID](https://openid.net/).
