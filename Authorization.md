@@ -1,6 +1,7 @@
 ## Basic
 In the context of an HTTP transaction, [basic access authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) is a method for an HTTP user agent (e.g. a web browser) to provide a user name and password when making a request. In basic HTTP authentication, a request contains a header field in the form of Authorization: Basic <credentials>, where credentials is the Base64 encoding of ID and password joined by a single colon : It is specified in RFC [7617](https://datatracker.ietf.org/doc/html/rfc7617) from 2015, which obsoletes RFC [2617](https://datatracker.ietf.org/doc/html/rfc2617) from 1999.  
 
+### Static Access Token
 When you have the access token, you can specify it explicitly in the **key** property, as shown below: 
 ```js
 const srv = require('ks-rest-client');
@@ -13,6 +14,8 @@ srv.set({
  
 data = await srv.list();
 ```
+
+### Dynamic Access Token
 In the previous case, it is assumed by default that the prefix of the token will be of the **Bearer** type, which is one of the most used and can be redefined in the **token** property. 
 
 ```
@@ -70,6 +73,8 @@ being equivalent to:
 POST https://localhost:3001/api/access/login
 header Authorization Basic Base64Encode(my.username.plain:my.password.plain)
 ``` 
+### Dynamic but Non-standard Basic Authentication 
+In many cases a non-standard form of the basic model is also used. where the ones given in the header of the request are not sent but in the body. In this way, the username and password credentials must be explicitly specified. 
 
 
 ## OAuth
