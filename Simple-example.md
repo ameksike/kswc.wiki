@@ -1,5 +1,5 @@
 
-```
+```js
 const srvAPI = require('ks-rest-client');
 
 srvAPI.set({
