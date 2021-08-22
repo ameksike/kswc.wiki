@@ -1,0 +1,8 @@
+* [jwt](https://jwt.io/)
+* [OpenID](https://openid.net/connect/)
+* [OAuth](https://tools.ietf.org/html/rfc6749)
+* [Authorization OSID](https://en.wikipedia.org/wiki/Authorization_OSID)
+* [Authorization hold](https://en.wikipedia.org/wiki/Authorization_hold)
+* [WebID](https://en.wikipedia.org/wiki/WebID)
+* [KsMf](https://github.com/ameksike/ksmf)
+* [Ksdp](https://github.com/ameksike/ksdp)
