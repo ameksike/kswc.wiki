@@ -29,3 +29,5 @@ const srvPets = new srv.API({
 
 const pets = await srvPets.list();
 ```
+
+Note how in this way two separate instances are created that can be treated as totally different services.
