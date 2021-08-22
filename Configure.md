@@ -1,3 +1,6 @@
+There are two ways to configure the library: 
+* constructor method
+* set method
 
 ```js
 srvAPI.set({
