@@ -21,5 +21,6 @@ srvAPI.set({
     end: '/api/person',
     key: 'MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==',
 })
-const data = await srvAPI.set({ end: '/api/address' }).get(); 
+const address = await srvAPI.set({ end: '/api/address' }).get(); 
+const place = await srvAPI.set({ end: '/api/place' }).get(); 
 ```
