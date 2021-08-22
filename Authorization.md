@@ -126,6 +126,14 @@ BODY {
 }
 ```
 
+The options supported in the basic authentication model are described below: 
+* @param {STRING} client_id [REQUIRED] it is client identifier and username is also supported as property name
+* @param {STRING} client_secret [REQUIRED] it is client secret code and password  is also supported as property name
+* @param {STRING} url_access [REQUIRED] it is url access from authentication server 
+* @param {STRING} token_path [OPTIONAL] it is a path to find access token in response object  
+* @param {STRING} client_id_field [OPTIONAL] it is a name for the property that contains the value of client_id, only when the credential data is sent in body and by default is username
+* @param {STRING} client_secret_field [OPTIONAL] it is a name for the property that contains the value of client_secret, only when the credential data is sent in body and by default is password
+* @param {STRING} client_authentication [OPTIONAL] it defines if the credential data is sent in the header or in the body, by default it is header 
 
 ## OAuth
 [OAuth ](https://datatracker.ietf.org/doc/rfc6749/)([Open Authorization](https://en.wikipedia.org/wiki/OAuth)) is an open standard for access delegation, commonly used as a way for Internet users to grant websites or applications access to their information on other websites but without giving them the passwords. This mechanism is used by companies such as Amazon, Google, Facebook, Microsoft and Twitter to permit the users to share information about their accounts with third party applications or websites. OAuth is a service that is complementary to and distinct from [OpenID](https://openid.net/).
