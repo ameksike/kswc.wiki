@@ -13,5 +13,5 @@ for(let i of list){
 	console.log('<<', i.name, " << ", i.dni);
 }
 ```
-Observe how the library is imported in general, then it is configured by specifying the url of the server or service provider, as well as the endpoint or path of the service on said server. For a better understanding of the operations that can be performed with the library, see the [operations section](https://github.com/ameksike/ks-rest-client/wiki/Operations). 
+Observe how the library is imported in general, then it is configured by specifying the url of the server or service provider, as well as the endpoint or path of the service on said server. For a better understanding of the operations that can be performed with the library, see the [operations section](https://github.com/ameksike/ks-rest-client/wiki/Operations), on the other hand see the [configuration section](https://github.com/ameksike/ks-rest-client/wiki/Configuration) to better understand the options that can be set. 
 
