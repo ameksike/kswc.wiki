@@ -24,3 +24,5 @@ srvAPI.set({
 const address = await srvAPI.set({ end: '/api/address' }).get(); 
 const place = await srvAPI.set({ end: '/api/place' }).get(); 
 ```
+
+In the previous example, the endpoint or request route is changed, however, caution should be exercised as this is a centralized property, in case different endpoints or different configurations are required, see the [instances section](https://github.com/ameksike/ks-rest-client/wiki/Instances).
