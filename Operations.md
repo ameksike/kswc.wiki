@@ -1,5 +1,5 @@
 
-The operations that can be performed with this library are those defined by the REST standard that is in tune with the implementation of the CRUD design pattern, there are several frameworks that are designed for this purpose, such is the case of [KsMf](https://github.com/ameksike/ksmf/wiki). In general, the fundamental actions of a CRUD are those listed below:
+The operations that can be performed with this library are those defined by the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) standard that is in tune with the implementation of the [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) design pattern, there are several frameworks that are designed for this purpose, such is the case of [KsMf](https://github.com/ameksike/ksmf/wiki). In general, the fundamental actions of a CRUD are those listed below:
  
 ```
 -----------------------------------------------------
