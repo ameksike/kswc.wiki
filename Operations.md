@@ -18,14 +18,13 @@ The operations that can be performed with this library are those defined by the 
 Consequently, with those expressed above, the main methods would be: 
 ```js
 const srvAPI = require('ks-rest-client');
-```
 
-```js
 srvAPI.set({
     url: 'https://api.custom.com',
     end: '/api/person'
 });
 
+```js
 const list = await srvAPI.list();
 ```
 
