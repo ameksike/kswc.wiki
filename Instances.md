@@ -2,6 +2,8 @@
 
 ### Different service instances 
 
+By default, the library implements the Singleton design pattern, which is favorable in environments where the configuration options do not vary and would be centralized, in case it is required to work with different configurations at the same time, it is possible by means of the same configuration. 
+
 ```js
 const srv = require('ks-rest-client');
 ```
