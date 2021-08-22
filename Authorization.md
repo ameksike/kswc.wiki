@@ -231,3 +231,12 @@ const token = await srv.connect();
 const data = await srv.get();
 ```
 Note that the connect method must be invoked before executing any action that requires this authorization model, in this way the access token is automatically managed. On the other hand, you can change the way in which the access credentials are sent to the authentication server through the **client_authentication** property, determining it is sent from the **header** or the **body** of the request, this depends on the implementation that supports the authentication server.
+
+The options supported in the OAuth Client Credentials flow are described below:
+* **client_id:** {STRING} [REQUIRED] it is client identifier and username is also supported as property name
+* **client_secret:** {STRING} [REQUIRED] it is client secret code and password  is also supported as property name
+* **url_access:** {STRING} [REQUIRED] it is url access from authentication server 
+* **grant_type:** {STRING} [REQUIRED] it refers to the way an application gets an access token
+* **client_authentication:** {STRING} [OPTIONAL] it defines if the credential data is sent in the header or in the body, by default it is body
+* **scope:** {STRING} [OPTIONAL] Scope is a mechanism in OAuth 2.0 to limit an application's access to a user's account. An application can request one or more scopes, this information is then presented to the user in the consent screen, and the access token issued to the application will be limited to the scopes granted. 
+
