@@ -149,7 +149,6 @@ BODY {
      |        |<-(F)--- Protected Resource ---|               |
      +--------+                               +---------------+
 ```
-Figure 1: Abstract Protocol Flow
 
 An OAuth 2.0 flow has the following roles:
 
@@ -168,6 +167,20 @@ The OAuth framework specifies several grant types for different use cases, as we
 ### Client Credentials
 
 Client Credentials is the appropriate flow when you need to integrate an external application with an authorization server, it is what is known in other contexts as _backend-to-backend_ or _machine-to-machine (M2M)_ integration. The Client Credentials grant type is used by clients to obtain an access token outside of the context of a user. This is typically used by clients to access resources about themselves rather than to access a user's resources.
+
+```
+     +--------+                               +---------------+
+     |        |--(A)-- Authorization Grant -->| Authorization |
+     |        |                               |     Server    |
+     |        |<-(B)----- Access Token -------|               |
+     |        |                               +---------------+
+     | Client |
+     |        |                               +---------------+
+     |        |--(C)----- Access Token ------>|    Resource   |
+     |        |                               |     Server    |
+     |        |<-(D)--- Protected Resource ---|               |
+     +--------+                               +---------------+
+```
 
 Example of implementation of this flow as client could be: 
 ```js
@@ -208,5 +221,4 @@ srv.set({
 const token = await srv.connect();
 const data = await srv.get();
 ```
-
-Note that the connect method must be invoked before executing any action that requires this authorization model, in this way the access token is automatically managed. 
+Note that the connect method must be invoked before executing any action that requires this authorization model, in this way the access token is automatically managed. On the other hand, you can change the way in which the access credentials are sent to the authentication server through the **client_authentication** property, determining it is sent from the **header** or the **body** of the request, this depends on the implementation that supports the authentication server.
