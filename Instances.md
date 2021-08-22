@@ -7,7 +7,8 @@ By default, the library implements the Singleton design pattern, which is favora
 ```js
 const srv = require('ks-rest-client');
 ```
-
+Through the **API** property you have access to the class or main interface of the library:
+ 
 ```js
 const srvPerson = new srv.API({
     url: 'https://person.api.com',
