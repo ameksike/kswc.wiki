@@ -1,6 +1,8 @@
 There are two ways to configure the library: **constructor** and **set** methods
 
 ### Set methods
+The set method allows from an object to configure the main options of the library, as shown below:
+ 
 ```js
 const srvAPI = require('ks-rest-client');
 srvAPI.set({
