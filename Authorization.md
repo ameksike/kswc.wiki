@@ -160,10 +160,10 @@ An OAuth 2.0 flow has the following roles:
 
 ### OAuth Grant Types
 
-The OAuth framework specifies several grant types for different use cases, as well as a framework for creating new grant types. The most common OAuth grant types used in TropiPay are listed below:
+The OAuth framework specifies several grant types for different use cases, as well as a framework for creating new grant types. The most common OAuth grant types used are listed below:
 
--   **1. Client Credentials:** for External App to TropiPay integration. 
--   **2. Authorization Code with PKCE:** for External App to TropiPay User integration.
+-   **1. Client Credentials:** for External App to an authorization server for System integration. 
+-   **2. Authorization Code with PKCE:** for External App to an authorization server for User integration.
 
 ### Client Credentials
 
