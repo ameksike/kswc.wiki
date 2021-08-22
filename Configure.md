@@ -7,8 +7,7 @@ The set method allows from an object to configure the main options of the librar
 const srvAPI = require('ks-rest-client');
 srvAPI.set({
     url: 'https://api.custom.com',
-    end: '/api/person',
-    key: 'MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==',
+    end: '/api/person'
 });
 const data = await srvAPI.get(); 
 ```
