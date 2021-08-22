@@ -23,6 +23,7 @@ srvAPI.set({
     url: 'https://api.custom.com',
     end: '/api/person'
 });
+```
 
 ```js
 const list = await srvAPI.list();
