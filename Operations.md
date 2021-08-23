@@ -24,7 +24,7 @@ srvAPI.set({
     end: '/api/person'
 });
 ```
-
+### Basic operations 
 ```js
 const list = await srvAPI.list();
 ```
