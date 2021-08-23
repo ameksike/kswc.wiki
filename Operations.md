@@ -24,7 +24,7 @@ srvAPI.set({
     end: '/api/person'
 });
 ```
-### Basic 
+## Basic 
 ```js
 const list = await srvAPI.list();
 ```
@@ -45,7 +45,7 @@ data = await srvAPI.update({ name: "Lucy" }, '82113031705');
 data = await srvAPI.delete('82113031705');
 ```
 
-### Alias
+## Alias
 ```js
 const list = await srvAPI.list();
 const list = await srvAPI.get();
@@ -56,7 +56,7 @@ data = await srvAPI.insert({ name: "Juan" });
 data = await srvAPI.add({ name: "Juan" });
 ```
 
-### Others
+## Others
 ```js
 srvAPI.set({
     url: 'https://api.custom.com',
