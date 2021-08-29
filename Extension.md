@@ -56,9 +56,7 @@ class KsCs {
      * @param {OBJECT} query
      * @param {*} query 
      */
-    async get(query = null) {
-        return this.list(query);
-    }
+    async get(query = null) {}
 
     /**
      * @description list all entities 
@@ -72,7 +70,7 @@ class KsCs {
      * @param {OBJECT} payload 
      * @return {OBJECT} entity 
      */
-    async add(payload) { }
+    async add(payload) {}
 
     /**
      * @description insert an entity
@@ -108,21 +106,21 @@ class KsCs {
     /**
      * @description custom query, alias for request
      * @param {OBJECT} payload 
-	 * @return {OBJECT}
+     * @return {OBJECT}
      */
     async query(payload) {}
 
     /**
      * @description custom query
      * @param {OBJECT} payload 
-	 * @return {OBJECT}
+     * @return {OBJECT}
      */
     async request(payload) {}
 
     /**
      * @description get authentication token
      * @param {OBJECT} options 
-	 * @return {OBJECT} KsCs
+     * @return {OBJECT} KsCs
      */
     async connect(options) {}
 
@@ -130,14 +128,14 @@ class KsCs {
      * @description get value from path
      * @param {OBJECT} target 
      * @param {STRING} path 
-	 * @return {*}
+     * @return {*}
      */
     getFromPath(target, path = null) {}
 
     /**
      * @description get url params as string 
      * @param {FUNCTION} param.log
-	 * @return {STRING}
+     * @return {STRING}
      */
     paramToStr(param) {}
 }
