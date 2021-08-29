@@ -47,7 +47,7 @@ class KsCs {
     /**
      * @description initialize the service 
      * @param {OBJECT} options
-	 * @return {OBJECT} KsCs
+     * @return {OBJECT} KsCs
      */
     set(options = null) {}
 
