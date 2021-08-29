@@ -1,5 +1,6 @@
 If necessary, multiple endpoints can be defined, which share the same configuration, including authentication options. To get this, the 'end' property must be specified as an object where each property defines a different endpoint and can be accessed by the same name of the property that identifies it.
 
+### Simple example
 ```js
 const srv = require('kswc');
 srv.set({
@@ -21,7 +22,7 @@ const dataWork = await srv.work.insert({
 ```
 Keep in mind the default path is mandatory otherwise you will have an error. Notice in the previous example how the call of the list operation is made directly from the object of the lib *'srv.list()'* being similar to *'srv.default.list()'*. 
 
-
+### Auth
 ```js
 const srv = require('kswc');
 srv.set({
@@ -48,4 +49,4 @@ const dataWork = await srv.work.insert({
 	address: dataAddress.name
 });
 ```
-Notice how in the previous example the authentication is required only once and all the endpoints use the same access token. 
+Notice how in the previous example the authentication is required only once and all the endpoints use the same access token. For a better understanding of the authentication options see the [following section](https://github.com/ameksike/kswc/wiki/Authorization).  
