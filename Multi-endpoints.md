@@ -18,6 +18,34 @@ const dataWork = await srv.work.insert({
 	personId: dataDefault[0].id,
 	address: dataAddress.name
 });
-
 ```
 Keep in mind the default path is mandatory otherwise you will have an error. Notice in the previous example how the call of the list operation is made directly from the object of the lib *'srv.list()'* being similar to *'srv.default.list()'*. 
+
+
+```js
+const srv = require('kswc');
+srv.set({
+	url: app.url(),
+	end: {
+		default: '/api/person',
+		address: '/api/address',
+		work: '/api/work'
+	}, 
+	basic: {
+		client_id: 'my.username.plain',
+		client_secret: 'my.password.plain',
+		url_access: 'https://auth.custom.com/api/access/login'
+	}
+});
+
+const token = await srv.connect();
+
+const dataDefault = await srv.default.list();
+const dataAddress = await srv.address.select(4566);
+const dataWork = await srv.work.insert({ 
+	name: 'SON',
+	personId: dataDefault[0].id,
+	address: dataAddress.name
+});
+```
+Notice how in the previous example the authentication is required only once and all the endpoints use the same access token. 
