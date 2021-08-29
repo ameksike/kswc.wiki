@@ -245,7 +245,7 @@ The options supported in the OAuth Client Credentials flow are described below:
 
 For the previous example, at the call to the **connect** function would be generated a flow as described below:
 
-**REQUEST:**
+**REQUEST 1:**
 ```
 POST https://oauth.server.com/api/access/login
 BODY {
@@ -256,7 +256,7 @@ BODY {
 }
 ```
 
-**RESPONSE:**
+**RESPONSE 1:**
 ```json
 {
     "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVkZMquJ2Qborn5H7D9EBQOH3vM",
@@ -267,13 +267,13 @@ BODY {
 }
 ```
 
-**REQUEST:**
+**REQUEST 2:**
 ```
 GET https://api.server.com
 HEADER Authorization Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVkZMquJ2Qborn5H7D9EBQOH3vM
 ```
 
-**RESPONSE:**
+**RESPONSE 2:**
 ```json
 {
     "total": 3,
