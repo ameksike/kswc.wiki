@@ -70,12 +70,12 @@ In this case **connect** is an asynchronous function that allows obtaining a tok
 **REQUEST:**
 ```
 POST https://auth.custom.com/api/access/login
-header Authorization Basic MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==
+HEADER Authorization Basic MTYyOTQ5NjMxMDI0MDpkZGE5NjVjM2VmNDMwM2I4Njc2YzU4MDAwNjkzMjQ2NQ==
 ``` 
 Being equivalent to:
 ```
 POST https://auth.custom.com/api/access/login
-header Authorization Basic Base64Encode(my.username.plain:my.password.plain)
+HEADER Authorization Basic Base64Encode(my.username.plain:my.password.plain)
 ``` 
 
 **RESPONSE:**
@@ -264,5 +264,23 @@ BODY {
     "token_type": "Bearer",
     "expires_in": 1630194635,
     "scope": "read write"
+}
+```
+
+**REQUEST:**
+```
+GET https://api.server.com
+HEADER Authorization Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVkZMquJ2Qborn5H7D9EBQOH3vM
+```
+
+**RESPONSE:**
+```json
+{
+    "total": 3,
+    "data": [
+       { "den": "ATM", code:34546 },
+       { "den": "TS1", code:67846 },
+       { "den": "SUM", code:75456 },
+    ]
 }
 ```
