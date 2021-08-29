@@ -250,8 +250,8 @@ For the previous example, at the call to the **connect** function would be gener
 POST https://oauth.server.com/api/access/login
 BODY {
     "grant_type": "client_credentials",
-    "client_id": "1446299a213c097073cd5651d1333d52",
-    "client_secret": "d584d4da3ca9c27c3b27f849d28f8a54",
+    "client_id": "5d6fd52d1796bd41632099cb5444b7f6",
+    "client_secret": "b4ffbdb0e2c9efb45d5963370c2381a5",
     "scope": "read write"
 }
 ```
@@ -264,6 +264,5 @@ BODY {
     "token_type": "Bearer",
     "expires_in": 1630194635,
     "scope": "read write"
-}
 }
 ```
