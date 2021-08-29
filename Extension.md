@@ -5,7 +5,7 @@ const srv = require('kswc');
 ```
 
 ### Simple example
-define your own handler extending from 'srv.API.type.KsCs' which is the base class 
+Define your own handler extending from **'srv.API.type.KsCs'** which is the base class 
 ```js
 class MyService extends srv.API.type.KsRest {
 
