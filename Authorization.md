@@ -91,12 +91,12 @@ In many cases a non-standard form of the basic model is also used. where the one
 const srv = require('ks-rest-client');
 
 srv.set({
-	url: 'http://localhost:3001',
+	url: 'https://api.server.com',
 	end: '/api/v2/credential/grant/list', 
 	basic: {
 		client_id: 'my.username.plain@domain.com',
 		client_secret: 'my.password.plain',
-		url_access: 'http://localhost:3001/api/access/login',
+		url_access: 'https://auth.server.com/api/access/login',
 
 		client_authentication: 'body',
 		client_id_field: 'email',
@@ -112,7 +112,7 @@ For the previous example, at the call to the **connect** function would be gener
 
 **REQUEST:**
 ```
-POST http://localhost:3001/api/access/login
+POST https://auth.server.com/api/access/login
 BODY {
     "email": "my.username.plain@domain.com",
     "password": "my.password.plain",
@@ -217,14 +217,14 @@ Another way to do it could be similar to the cases described above where the aut
 const srv = require('ks-rest-client');
 
 srv.set({
-	url: 'http://localhost:3001',
+	url: 'https://api.server.com',
 	end: '/api/v2/credential/grant/list', 
 	oauth: {
 		grant_type: 'client_credentials',
 		client_authentication: 'header',
 		client_id: '5d6fd52d1796bd41632099cb5444b7f6',
 		client_secret: 'b4ffbdb0e2c9efb45d5963370c2381a5',
-		url_access: 'http://localhost:3001/api/v2/access/token',
+		url_access: 'https://oauth.server.com/api/v2/access/token',
 		scope: 'read write',
 	}
 });
@@ -242,3 +242,28 @@ The options supported in the OAuth Client Credentials flow are described below:
 * **client_authentication:** {STRING} [OPTIONAL] it defines if the credential data is sent in the header or in the body, by default it is body
 * **scope:** {STRING} [OPTIONAL] Scope is a mechanism in OAuth 2.0 to limit an application's access to a user's account. An application can request one or more scopes, this information is then presented to the user in the consent screen, and the access token issued to the application will be limited to the scopes granted. 
 
+
+For the previous example, at the call to the **connect** function would be generated a flow as described below:
+
+**REQUEST:**
+```
+POST https://oauth.server.com/api/access/login
+BODY {
+    "grant_type": "client_credentials",
+    "client_id": "1446299a213c097073cd5651d1333d52",
+    "client_secret": "d584d4da3ca9c27c3b27f849d28f8a54",
+    "scope": "read write"
+}
+```
+
+**RESPONSE:**
+```json
+{
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVkZMquJ2Qborn5H7D9EBQOH3vM",
+    "refresh_token": "TTMzMzM6OTgzM2Q5ZjJmZjI1ODFiMjgxMmQzYTU2NWEyM2M3YjA=",
+    "token_type": "Bearer",
+    "expires_in": 1630194635,
+    "scope": "read write"
+}
+}
+```
