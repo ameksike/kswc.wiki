@@ -1,4 +1,4 @@
-If necessary, multiple endpoints can be defined, which share the same configuration, including authentication options. To get this, the 'end' property must be specified as an object where each property defines a different endpoint and can be accessed by the same name of the property that identifies it.
+If necessary, multiple endpoints can be defined, which share the same configuration, including authentication options. To get this, the **'end'** property must be specified as an object where each property defines a different endpoint and can be accessed by the same name of the property that identifies it.
 
 ### Simple example
 ```js
