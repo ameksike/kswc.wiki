@@ -278,9 +278,9 @@ HEADER Authorization Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVkZMquJ2Q
 {
     "total": 3,
     "data": [
-       { "den": "ATM", code:34546 },
-       { "den": "TS1", code:67846 },
-       { "den": "SUM", code:75456 },
+       { "den": "ATM", "code":34546 },
+       { "den": "TS1", "code":67846 },
+       { "den": "SUM", "code":75456 }
     ]
 }
 ```
